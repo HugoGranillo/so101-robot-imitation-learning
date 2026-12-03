@@ -1,3 +1,5 @@
+#inspect future action chunks predicted by the trained ACT policy
+
 import torch
 import numpy as np
 from pathlib import Path
@@ -6,10 +8,12 @@ from lerobot.datasets.lerobot_dataset import LeRobotDataset
 from lerobot.policies.act.modeling_act import ACTPolicy
 from lerobot.policies.factory import make_pre_post_processors
 
+#locate the project directory
 ROOT = Path(__file__).resolve().parents[1]
 
 DEVICE = "mps" if torch.backends.mps.is_available() else "cpu"
 
+#load the recorded demonstration dataset
 dataset = LeRobotDataset(
     repo_id="local/finaldatav1",
     root=ROOT / "datasets/finaldatav1",
@@ -44,10 +48,13 @@ for checkpoint in ["075000"]:
     print("DEVICE:", DEVICE)
     print("=" * 60)
 
+    #load the checkpoint being evaluated
     policy = ACTPolicy.from_pretrained(model_path)
     policy.to(DEVICE)
+    #disable training behavior during evaluation
     policy.eval()
 
+    #load the checkpoint observation and action processors
     preprocessor, postprocessor = make_pre_post_processors(
         policy_cfg=policy.config,
         pretrained_path=str(model_path),
@@ -71,10 +78,13 @@ for checkpoint in ["075000"]:
                 sample["observation.images.front"].clone(),
         }
 
+        #clear previous actions before evaluating a new observation
         policy.reset()
 
+        #evaluate the model without calculating gradients
         with torch.inference_mode():
             processed = preprocessor(observation)
+            #predict a sequence of future joint actions
             chunk = policy.predict_action_chunk(processed)
 
             print("\nPREDICTED ACTION CHUNK:")
