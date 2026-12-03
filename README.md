@@ -206,6 +206,12 @@ This project builds on the open-source LeRobot framework and the Action Chunking
 - [ACT Implementation](https://github.com/tonyzhaozh/act)
 - [ACT Research Paper](https://arxiv.org/abs/2304.13705)
 
+It was a collaborative graduate robotics project. My teammates and I worked together on the initial research, physical assembly, Raspberry Pi setup, and collection of 100 training demonstrations.
+
+My primary responsibility was the machine learning and autonomous control pipeline. I trained the ACT model, evaluated different checkpoints, deployed the model on the Raspberry Pi, and developed additional control algorithms to address joint synchronization, gripper coordination, and motion stability.
+
+The final system successfully performed the pick-and-place task autonomously, without human intervention during execution.
+
 
 ## Software Environment
 
