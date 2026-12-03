@@ -1,0 +1,17 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.env.*
+datasets/
+outputs/
+checkpoints/
+*.safetensors
+*.pth
+*.pt
+.ipynb_checkpoints/
+
+assets/demo_full.gif
+model/
